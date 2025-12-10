@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\News;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class NewsController extends Controller
 {
@@ -13,8 +14,13 @@ class NewsController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index()
-    {
-        //
+    { 
+        $news = News::all();
+        return Inertia::render('Homepage', [
+            'title' => 'Berita Edison',
+            'description' => 'Portal Berita Terupdate Seputar Edison',
+            'news' => $news,
+        ]);
     }
 
     /**
