@@ -17,7 +17,7 @@ export default function Homepage(props) {
                             className="p-4 m-2 bg-white text-black shadow-md rounded-md"
                         >
                             <p className="text-2xl">{data.title}</p>
-                            <p>{data.description}</p>
+                            <p className="text-sm">{data.description}</p>
                             <i className="text-sm">{data.category}</i>
                             <i className="text-sm">{data.author}</i>
                         </div>
