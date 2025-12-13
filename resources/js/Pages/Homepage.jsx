@@ -1,7 +1,8 @@
 import React from "react";
 import { Link, Head } from "@inertiajs/react";
 import Navbar from "../Components/Navbar";
-import { NewsLists } from "../Components/Homepage/NewsLists";
+import NewsLists from "../Components/Homepage/NewsLists";
+import Paginator from "../Components/Homepage/Paginator";
 
 export default function Homepage(props) {
     console.log("props", props);
@@ -12,8 +13,11 @@ export default function Homepage(props) {
                 <Head title={props.title} />
                 <Navbar />
 
-                <div>
-                    <NewsLists news={props.news} />
+                <div className="flex flex-wrap gap-4 p-4 justify-center">
+                    <NewsLists news={props.news.data} />
+                </div>
+                <div className="flex justify-center items-center">
+                    <Paginator meta={props.news.meta} />
                 </div>
             </div>
         </>

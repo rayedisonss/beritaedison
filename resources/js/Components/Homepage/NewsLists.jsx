@@ -1,26 +1,36 @@
 import React from "react";
 
-export const NewsLists = ({ news }) => {
-    // console.log("Komponen children" , news);
-
-    return (
-        <div className="card w-96 bg-base-100 shadow-xl">
-            <figure>
-                <img
-                    src="/images/stock/photo-1606107557195-0e29a4b5b4aa.jpg"
-                    alt="Shoes"
-                />
-            </figure>
-            <div className="card-body">
-                <h2 className="card-title">
-                    <div className="badge badge-secondary">NEW</div>
-                </h2>
-                <p>If a dog chews shoes whose shoes does he choose?</p>
-                <div className="card-actions justify-end">
-                    <div className="badge badge-outline">Fashion</div>
-                    <div className="badge badge-outline">Products</div>
+const isNews = (news) => {
+    return news.map((data, i) => {
+        return (
+            <div key={i} className="card w-96 bg-base-100 shadow-xl">
+                <figure>
+                    <img src="https://placehold.co/600x400" alt="Shoes" />
+                </figure>
+                <div className="card-body">
+                    <h2 className="card-title">
+                        {data.title}
+                        <div className="badge badge-secondary">NEW</div>
+                    </h2>
+                    <p>{data.description}</p>
+                    <div className="card-actions justify-end">
+                        <div className="badge badge-inline">
+                            {data.category}
+                        </div>
+                        <div className="badge badge-outline">{data.author}</div>
+                    </div>
                 </div>
             </div>
-        </div>
-    );
+        );
+    });
 };
+
+const NewsLists = ({ news }) => {
+    if (!news && news.length == 0) {
+        return <div>No News Available</div>;
+    } else {
+        return isNews(news);
+    }
+};
+
+export default NewsLists;
