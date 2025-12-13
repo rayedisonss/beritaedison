@@ -11,7 +11,7 @@ export default function Homepage(props) {
         <>
             <div className=" min-h-screen bg-slate-500 ">
                 <Head title={props.title} />
-                <Navbar />
+                <Navbar user={props.auth.user} />
 
                 <div className="flex flex-wrap gap-4 p-4 justify-center">
                     <NewsLists news={props.news.data} />

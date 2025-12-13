@@ -1,6 +1,10 @@
-// import React from "react";
+import { Link } from "@inertiajs/react";
+// import route from "vendor/tightenco/ziggy/src/js";
+// import Route from "vendor/tightenco/ziggy/src/js/Route";
 
-const Navbar = () => {
+import React from "react";
+
+const Navbar = ({ user }) => {
     return (
         <div className="navbar bg-base-100 shadow-sm">
             <div className="flex-1">
@@ -29,15 +33,40 @@ const Navbar = () => {
                         tabIndex="-1"
                         className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
                     >
-                        <li>
-                            <a>Dashboard</a>
-                        </li>
-                        <li>
-                            <a>Settings</a>
-                        </li>
-                        <li>
-                            <a>Logout</a>
-                        </li>
+                        {!user ? (
+                            <>
+                                <li>
+                                    <Link href={route("login")} as="button">
+                                        Login
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link href={route("register")} as="button">
+                                        Register
+                                    </Link>
+                                </li>
+                            </>
+                        ) : (
+                            <>
+                                <li>
+                                    <Link href={route("dashboard")} as="button">
+                                        Dashboard
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link as="button">Settings</Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href={route("logout")}
+                                        method="POST"
+                                        as="button"
+                                    >
+                                        Logout
+                                    </Link>
+                                </li>
+                            </>
+                        )}
                     </ul>
                 </div>
             </div>
